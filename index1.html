@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="index1.css">
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="calculator">
+      <h2>Tip Calculator</h2>
+
+      <input type="number" id="bill" placeholder="Bill Amount">
+      <input type="number" id="tipPercent" placeholder="Tip Percentage (e.g. 20)">
+      <input type="number" id="people" placeholder="Number of People">
+
+      <button onclick="calculateTip()">Calculate</button>
+
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    function calculateTip() {
+      let bill = parseFloat(document.getElementById("bill").value);
+      let tipPercent = parseFloat(document.getElementById("tipPercent").value);
+      let people = parseFloat(document.getElementById("people").value)
+      let tip = bill * (tipPercent / 100);
+      let total = bill + tip;
+      let perPerson = total / people;
+
+      document.getElementById("result").innerHTML =
+        `Tip: $${tip.toFixed(2)} <br>
+         Total: $${total.toFixed(2)} <br>
+         Per Person: $${perPerson.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html> 
